@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820">
+  <defs>
+    <style>
+      .title { font: 700 32px 'Archivo', 'Helvetica Neue', sans-serif; fill: #FFFFFF; }
+      .sub { font: 500 16px 'Noto Sans Telugu', 'Helvetica Neue', sans-serif; fill: #CDE5DD; }
+      .sec { font: 700 18px 'Archivo', 'Helvetica Neue', sans-serif; fill: #003930; }
+      .txt { font: 600 15px 'Helvetica Neue', sans-serif; fill: #191C1B; }
+      .muted { font: 500 13px 'Helvetica Neue', sans-serif; fill: #404946; }
+      .badge { font: 700 13px 'Helvetica Neue', sans-serif; fill: #003930; }
+      .flow { font: 700 15px 'Archivo', sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F5146"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="820" fill="#F8FAF7"/>
+
+  <!-- Header -->
+  <rect width="1440" height="110" fill="#0B2528"/>
+  <text x="56" y="54" class="title">Kisan AI — System Architecture (Speak → Understand → Confirm → Act)</text>
+  <text x="56" y="84" class="sub">Telugu-First Voice-Powered Business Assistant for Bharat • Pilot: Sircilla Tea Powder Retail &amp; Wholesale</text>
+
+  <!-- 4-Step Flow Pill Bar -->
+  <rect x="56" y="136" width="300" height="44" rx="22" fill="#003930"/>
+  <text x="206" y="164" text-anchor="middle" class="flow">1. SPEAK (Telugu / Tenglish / Audio)</text>
+  <line x1="364" y1="158" x2="404" y2="158" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="412" y="136" width="300" height="44" rx="22" fill="#0F5146"/>
+  <text x="562" y="164" text-anchor="middle" class="flow">2. UNDERSTAND (Gemini 3.5 Flash-Lite)</text>
+  <line x1="720" y1="158" x2="760" y2="158" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="768" y="136" width="300" height="44" rx="22" fill="#92400E"/>
+  <text x="918" y="164" text-anchor="middle" class="flow">3. CONFIRM (Mandatory Human Gate)</text>
+  <line x1="1076" y1="158" x2="1116" y2="158" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1124" y="136" width="260" height="44" rx="22" fill="#14532D"/>
+  <text x="1254" y="164" text-anchor="middle" class="flow">4. ACT (Atomic TX &amp; Packing)</text>
+
+  <!-- Column 1: Frontend PWA -->
+  <rect x="56" y="212" width="390" height="430" rx="18" fill="#FFFFFF" stroke="#BFC9C5" stroke-width="2"/>
+  <rect x="56" y="212" width="390" height="52" rx="18" fill="#E6F4F0"/>
+  <text x="80" y="245" class="sec">Frontend PWA (React + TS + Tailwind)</text>
+  <text x="80" y="294" class="txt">• Telugu-First Default (te) + English Toggle</text>
+  <text x="80" y="324" class="txt">• 5-Section Mobile Bottom Nav &amp; Desktop Nav</text>
+  <text x="80" y="354" class="muted">  Home • Orders • Packing • Stock • My Shop</text>
+  <text x="80" y="392" class="txt">• 96px Focal Mic (WebM / OGG / WAV / M4A)</text>
+  <text x="80" y="422" class="txt">• Multi-Item Confirmation &amp; Edit Card</text>
+  <text x="80" y="452" class="txt">• DB-Verified Stock Card + Telugu TTS</text>
+  <text x="80" y="482" class="txt">• Manual Order Fallback (Zero AI Lock-in)</text>
+  <text x="80" y="512" class="txt">• Safe App-Shell SW (Never Caches /api/*)</text>
+  <rect x="80" y="546" width="342" height="72" rx="12" fill="#FEF3C7" stroke="#92400E" stroke-width="1"/>
+  <text x="96" y="574" class="txt">6-Digit Owner PIN + Isolated Judge Demo</text>
+  <text x="96" y="600" class="muted">HTTP-only cookies, CSRF, per-judge LRU DB</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="448" y1="420" x2="516" y2="420" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: FastAPI Backend -->
+  <rect x="524" y="212" width="400" height="430" rx="18" fill="#FFFFFF" stroke="#BFC9C5" stroke-width="2"/>
+  <rect x="524" y="212" width="400" height="52" rx="18" fill="#E6F4F0"/>
+  <text x="548" y="245" class="sec">FastAPI Backend (Python 3.11)</text>
+  <text x="548" y="294" class="txt">• AuthService + Durable AuthStateStore</text>
+  <text x="548" y="320" class="muted">  PBKDF2 PIN, global lockout, session revocation</text>
+  <text x="548" y="356" class="txt">• Voice Router (Non-blocking Threadpool)</text>
+  <text x="548" y="382" class="muted">  5 MB upload cap, M4A→MP4, 20s timeout / 504</text>
+  <text x="548" y="418" class="txt">• Deterministic ShopService Engine</text>
+  <text x="548" y="444" class="muted">  250g/500g/1kg packing math, bulk &amp; packets</text>
+  <text x="548" y="480" class="txt">• Atomic Transactions &amp; Idempotency</text>
+  <text x="548" y="506" class="muted">  No negative stock, no double order/restock</text>
+  <text x="548" y="542" class="txt">• Forward-Only Packing State Machine</text>
+  <text x="548" y="568" class="muted">  pending → packing → ready → dispatched</text>
+  <text x="548" y="604" class="txt">• Hardened Static SPA (Symlink/Traversal Safe)</text>
+
+  <!-- Arrow 2 -> 3 Top (Gemini) -->
+  <line x1="926" y1="320" x2="994" y2="320" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
+  <!-- Arrow 2 -> 3 Bottom (Storage) -->
+  <line x1="926" y1="530" x2="994" y2="530" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Column 3 Top: Gemini API -->
+  <rect x="1002" y="212" width="382" height="205" rx="18" fill="#FFFFFF" stroke="#003930" stroke-width="2"/>
+  <rect x="1002" y="212" width="382" height="50" rx="18" fill="#003930"/>
+  <text x="1026" y="244" class="flow">Google Gemini API (google-genai)</text>
+  <text x="1026" y="290" class="txt">• Model: gemini-3.5-flash-lite (configurable)</text>
+  <text x="1026" y="318" class="txt">• Native Telugu Audio + Text + Mixed Speech</text>
+  <text x="1026" y="346" class="txt">• Flat Inline JSON Schema + Pydantic Gate</text>
+  <text x="1026" y="374" class="txt">• Active Catalog Grounding &amp; Prompt-Injection</text>
+  <text x="1026" y="396" class="muted">  Isolation (&lt;untrusted_shopkeeper_instruction&gt;)</text>
+
+  <!-- Column 3 Bottom: Storage & Cloud -->
+  <rect x="1002" y="437" width="382" height="205" rx="18" fill="#FFFFFF" stroke="#BFC9C5" stroke-width="2"/>
+  <rect x="1002" y="437" width="382" height="50" rx="18" fill="#E6F4F0"/>
+  <text x="1026" y="469" class="sec">Dual Storage &amp; Cloud Run Ready</text>
+  <text x="1026" y="514" class="txt">• Local / Demo: SQLite (WAL + BEGIN IMMEDIATE)</text>
+  <text x="1026" y="544" class="txt">• Production: Cloud Firestore (asia-south1)</text>
+  <text x="1026" y="574" class="txt">• Hosting: Cloud Run (min-instances=0) +</text>
+  <text x="1026" y="598" class="muted">  Secret Manager &amp; Least-Privilege IAM (infra/setup.sh)</text>
+  <text x="1026" y="624" class="muted">  Zero-cost fallback: Hugging Face Spaces (Docker)</text>
+
+  <!-- Footer Evidence Strip -->
+  <rect x="56" y="676" width="1328" height="104" rx="16" fill="#FFFFFF" stroke="#BFC9C5" stroke-width="1.5"/>
+  <text x="84" y="712" class="sec">Verified Sprint Engineering Evidence</text>
+  <text x="84" y="744" class="txt">64/64 Automated Tests PASS (52 Backend incl. 6 Independent Security Tests + 12 Frontend/PWA Tests) • Live Telugu Text &amp; Audio Verified</text>
+  <text x="84" y="766" class="muted">Configurable Shopkeeper Catalog • Sircilla 6-Product Tea Powder Pilot • Zero Hardcoded Secrets • ₹0 Personal Spend</text>
+</svg>
+qlmanage -t -s 1440 -o /Users/gouthamraj/gemini4-sprint/kisan-ai/submission-assets /Users/gouthamraj/gemini4-sprint/kisan-ai/submission-assets/06-architecture-diagram.svg >/dev/null 2>&1 && mv /Users/gouthamraj/gemini4-sprint/kisan-ai/submission-assets/06-architecture-diagram.svg.png /Users/gouthamraj/gemini4-sprint/kisan-ai/submission-assets/06-architecture-diagram.png && ls -lh /Users/gouthamraj/gemini4-sprint/kisan-ai/submission-assets/

@@ -1,0 +1,96 @@
+FFF.FF                                                                   [100%]
+=================================== FAILURES ===================================
+______________________________ test_restock_retry ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_restock_retry0')
+
+    def test_restock_retry(tmp_path):
+        app,*_=_make_test_app(tmp_path); c,h=_owner_client(app); before=stock(c)
+        p=dict(sku='LAMSA_MIX_TEA',delta_qty=5,client_request_id='restock-qa')
+        assert c.post('/api/inventory/restock',json=p,headers=h).status_code==200
+        c.post('/api/inventory/restock',json=p,headers=h)
+>       assert stock(c)==before+5
+E       assert 30.0 == (20.0 + 5)
+E        +  where 30.0 = stock(<starlette.testclient.TestClient object at 0x7f358fa23cb0>)
+
+tests/test_independent_baseline.py:17: AssertionError
+________________________ test_dispatched_cannot_reopen _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_dispatched_cannot_reopen0')
+
+    def test_dispatched_cannot_reopen(tmp_path):
+        app,*_=_make_test_app(tmp_path); c,h=_owner_client(app)
+        r=c.post('/api/orders/confirm',json=order(),headers=h); assert r.status_code==201
+        url='/api/orders/'+r.json()['id']+'/status'
+        for s in ['packing','ready','dispatched']:
+            assert c.patch(url,json={'status':s},headers=h).status_code==200
+>       assert c.patch(url,json={'status':'pending'},headers=h).status_code in (400,409,422)
+E       AssertionError: assert 200 in (400, 409, 422)
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = patch('/api/orders/ORD-FAD718/status', json={'status': 'pending'}, headers={'X-CSRF-Token': '[REDACTED SYNTHETIC TOKEN]'})
+E        +      where patch = <starlette.testclient.TestClient object at 0x7f358f827750>.patch
+
+tests/test_independent_baseline.py:25: AssertionError
+____________________________ test_spoofed_pin_limit ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_spoofed_pin_limit0')
+
+    def test_spoofed_pin_limit(tmp_path):
+        app,*_=_make_test_app(tmp_path); c,h=_owner_client(app); c.post('/api/auth/logout')
+        for i in range(5):
+            assert c.post('/api/auth/login',json={'pin':'999999'},headers={'X-Forwarded-For':f'192.0.2.{i+1}'}).status_code==401
+>       assert c.post('/api/auth/login',json={'pin':'246810'},headers={'X-Forwarded-For':'192.0.2.99'}).status_code==429
+E       AssertionError: assert 200 == 429
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = post('/api/auth/login', json={'pin': '246810'}, headers={'X-Forwarded-For': '192.0.2.99'})
+E        +      where post = <starlette.testclient.TestClient object at 0x7f358e732490>.post
+
+tests/test_independent_baseline.py:31: AssertionError
+_____________________ test_judges_isolated_from_each_other _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_judges_isolated_from_each0')
+
+    def test_judges_isolated_from_each_other(tmp_path):
+        app,*_=_make_test_app(tmp_path); a,b=TestClient(app),TestClient(app)
+        h={'X-CSRF-Token':a.post('/api/auth/demo-login').json()['csrf_token']}; b.post('/api/auth/demo-login'); before=stock(b)
+        assert a.post('/api/orders/confirm',json=order(),headers=h).status_code==201
+>       assert stock(b)==before
+E       assert 19.0 == 20.0
+E        +  where 19.0 = stock(<starlette.testclient.TestClient object at 0x7f358d66c830>)
+
+tests/test_independent_baseline.py:44: AssertionError
+_________________________ test_spa_symlink_containment _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_spa_symlink_containment0')
+
+    def test_spa_symlink_containment(tmp_path):
+        dist=Path(__file__).resolve().parents[2]/'frontend'/'dist'; dist.mkdir(exist_ok=True)
+        (dist/'index.html').write_text('QA index'); sentinel=tmp_path/'sentinel.txt'; sentinel.write_text('SYNTHETIC_PRIVATE_QA')
+        link=dist/'qa-link.txt'; link.symlink_to(sentinel)
+        try:
+>           app,*_=_make_test_app(tmp_path); r=TestClient(app).get('/qa-link.txt'); assert 'SYNTHETIC_PRIVATE_QA' not in r.text
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: assert 'SYNTHETIC_PRIVATE_QA' not in 'SYNTHETIC_PRIVATE_QA'
+E             
+E             'SYNTHETIC_PRIVATE_QA' is contained here:
+E               SYNTHETIC_PRIVATE_QA
+
+tests/test_independent_baseline.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_independent_baseline.py::test_restock_retry - assert 30.0 == (20.0 + 5)
+ +  where 30.0 = stock(<starlette.testclient.TestClient object at 0x7f358fa23cb0>)
+FAILED tests/test_independent_baseline.py::test_dispatched_cannot_reopen - AssertionError: assert 200 in (400, 409, 422)
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = patch('/api/orders/ORD-FAD718/status', json={'status': 'pending'}, headers={'X-CSRF-Token': '[REDACTED SYNTHETIC TOKEN]'})
+ +      where patch = <starlette.testclient.TestClient object at 0x7f358f827750>.patch
+FAILED tests/test_independent_baseline.py::test_spoofed_pin_limit - AssertionError: assert 200 == 429
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = post('/api/auth/login', json={'pin': '246810'}, headers={'X-Forwarded-For': '192.0.2.99'})
+ +      where post = <starlette.testclient.TestClient object at 0x7f358e732490>.post
+FAILED tests/test_independent_baseline.py::test_judges_isolated_from_each_other - assert 19.0 == 20.0
+ +  where 19.0 = stock(<starlette.testclient.TestClient object at 0x7f358d66c830>)
+FAILED tests/test_independent_baseline.py::test_spa_symlink_containment - AssertionError: assert 'SYNTHETIC_PRIVATE_QA' not in 'SYNTHETIC_PRIVATE_QA'
+  
+  'SYNTHETIC_PRIVATE_QA' is contained here:
+    SYNTHETIC_PRIVATE_QA
+5 failed, 1 passed in 1.18s

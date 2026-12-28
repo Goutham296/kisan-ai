@@ -1,0 +1,19 @@
+...........FFF.FF                                                        [100%]
+=========================== short test summary info ============================
+FAILED tests/test_independent_baseline.py::test_restock_retry - assert 30.0 == (20.0 + 5)
+ +  where 30.0 = stock(<starlette.testclient.TestClient object at 0x7f0798be7850>)
+FAILED tests/test_independent_baseline.py::test_dispatched_cannot_reopen - AssertionError: assert 200 in (400, 409, 422)
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = patch('/api/orders/ORD-FD3CD0/status', json={'status': 'pending'}, headers={'X-CSRF-Token': '0uQFKqZG2weSw1VNtY8KRiHHSu5gJpfO'})
+ +      where patch = <starlette.testclient.TestClient object at 0x7f07995b58d0>.patch
+FAILED tests/test_independent_baseline.py::test_spoofed_pin_limit - AssertionError: assert 200 == 429
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = post('/api/auth/login', json={'pin': '246810'}, headers={'X-Forwarded-For': '192.0.2.99'})
+ +      where post = <starlette.testclient.TestClient object at 0x7f0798ac7770>.post
+FAILED tests/test_independent_baseline.py::test_judges_isolated_from_each_other - assert 19.0 == 20.0
+ +  where 19.0 = stock(<starlette.testclient.TestClient object at 0x7f07989bd2b0>)
+FAILED tests/test_independent_baseline.py::test_spa_symlink_containment - AssertionError: assert 'SYNTHETIC_PRIVATE_QA' not in 'SYNTHETIC_PRIVATE_QA'
+  
+  'SYNTHETIC_PRIVATE_QA' is contained here:
+    SYNTHETIC_PRIVATE_QA
+5 failed, 12 passed in 2.46s
