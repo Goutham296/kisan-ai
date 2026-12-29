@@ -87,9 +87,28 @@ PROJECT_ID=gen-lang-client-0978383243 REGION=asia-south1 BILLING_ACCOUNT_ID=<ORG
 ```
 
 ## 8. Known Limitations & Honest Disclosure
-- **Audio & Real-Shopkeeper Pilot:** Live Telugu (`1.81s`) and English (`1.64s`) extraction are verified on Cloud Run, and synthesized `te_IN` WAV audio (`2.98s`) is verified locally; physical Android/iOS handset microphone testing, the full 56-case live suite, and father's real-shopkeeper pilot validation in Sircilla (`user-validation-plan.md`) remain pending.
+- **Audio & Validation Scope:** Live Telugu (`1.81s`) and English (`1.64s`) extraction are verified on Cloud Run, and synthesized `te_IN` WAV audio (`2.98s`) is verified locally; physical Android/iOS handset microphone testing, the full 56-case live suite, and formal structured usability testing (`user-validation-plan.md`) remain pending.
 - **Firestore Production Scope:** Firestore Standard Native (`asia-south1`) initializes and backs the Owner profile/catalog/auth store in production; Judge Demo Mode intentionally uses bounded per-judge isolated SQLite databases inside the container so judge demos never mutate real owner Firestore records.
 - **Model Note:** `gemini-helium` returned upstream `504 DEADLINE_EXCEEDED` at `20.1s` during preflight; `gemini-3.5-flash-lite` is configured as the fast default while `GEMINI_MODEL` remains configurable.
 
-## 9. License
+## 9. Early User Feedback (December 29, 2026)
+*(Preliminary qualitative feedback from one intended user — not formal usability testing or commercial validation.)*
+
+The live Kisan AI web application (`https://kisan-ai-408506248045.asia-south1.run.app`) was demonstrated to my father, who operates a retail and wholesale tea powder business in Sircilla, Telangana. He responded positively to the Telugu-first voice workflow and suggested four practical real-world extensions for future releases:
+- Allowing customers to place orders directly via voice commands on their own smartphones.
+- Surfacing incoming customer orders directly on the shopkeeper's dashboard so packets can be prepared promptly.
+- Giving customers clear order processing and preparation time estimates.
+- Supporting delivery scheduling, estimated arrival times (ETA), and live delivery location tracking.
+
+## 10. Future Roadmap (Planned Enhancements — Not Yet Implemented)
+Currently implemented features cover the **shopkeeper-operated** workflow (`Speak → Understand → Confirm → Act`, orders, packing board, inventory, and configurable shop catalog). Based on early intended-user feedback, planned future enhancements include:
+- Customer-facing Telugu voice ordering from customers' own smartphones.
+- Incoming customer orders routed directly to the shopkeeper dashboard.
+- Customer notifications and real-time order status tracking.
+- Estimated preparation and packing times communicated to buyers.
+- Delivery scheduling and route optimization.
+- Live GPS tracking and delivery ETA.
+- Sustainable, low-cost deployment for small-business adoption.
+
+## 11. License
 Licensed under the [Apache License, Version 2.0](LICENSE) — Copyright 2026 Gouthamraju Dyavanapelly. Third-party dependencies retain their respective MIT, BSD-3-Clause, ISC, and Apache-2.0 licenses.

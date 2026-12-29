@@ -1,14 +1,23 @@
 # Kisan AI — Sprint Progress
 
-**Last Updated:** 2026-12-29 16:22 IST  
+**Last Updated:** 2026-12-29 17:08 IST  
 **Repository:** `/Users/gouthamraj/gemini4-sprint/kisan-ai/`  
 **Public GitHub Repository:** `https://github.com/Goutham296/kisan-ai`  
 **Live Production Cloud Run URL:** `https://kisan-ai-408506248045.asia-south1.run.app` (`asia-south1`, rev `kisan-ai-00001-2kw`)  
-**Current Phase:** Phase 5 Google Cloud Run Deployment COMPLETE & VERIFIED (65/65 Tests PASS, Live Cloud Run TE 1.81s / EN 1.64s E2E PASS; Awaiting Final Push Approval)
+**Current Phase:** Phase 5 Cloud Run Deployment Live & Early User Feedback Documented (65/65 Tests PASS)
 
 ---
 
 ## Completed Tasks
+- [x] **2026-12-29 — Early Intended-User Prototype Demonstration & Qualitative Feedback (Sircilla Pilot):**
+  - Demonstrated the live Kisan AI website (`https://kisan-ai-408506248045.asia-south1.run.app`) to my father (retail & wholesale tea powder shopkeeper in Sircilla, Telangana).
+  - **Response:** Positive qualitative response to the Telugu-first voice ordering, packing, and stock workflow.
+  - **Suggested Future Improvements (recorded as planned roadmap, not yet implemented):**
+    1. Customer-facing voice ordering directly from customers' own smartphones.
+    2. Incoming customer orders arriving on the shopkeeper dashboard for packet preparation.
+    3. Order processing and preparation time estimates for customers.
+    4. Delivery scheduling, estimated arrival times (ETA), and live delivery location tracking.
+  - *Honest scope note:* Preliminary qualitative feedback from one intended user — does not constitute formal usability testing, customer adoption, or commercial validation.
 - [x] **Phase 5 (Google Cloud Run + Firestore Production Deployment):**
   - Verified active organizer event billing (`GDP Event Credit: gemini sprint hyd`, `billingEnabled: true`, `open: true`, `$5` credits through Dec 31, 2026, `₹0` personal spend).
   - Enabled required APIs; created least-privilege `kisan-ai-runner` & `kisan-ai-builder` SAs, regional Artifact Registry `kisan-ai` (`asia-south1`), Firestore Standard Native `(default)` (`freeTier=true`), per-secret Secret Manager (`GEMINI_API_KEY`, `OWNER_PIN_HASH`, `SESSION_SIGNING_KEY`), and `$5` budget alerts (50%/90%/100%).
