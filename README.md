@@ -3,6 +3,7 @@
 **Event:** Gemini 4 Sprints — Hyderabad Edition (December 28–29, 2026)  
 **Track:** Open Innovation — AI for India  
 **Developer:** Gouthamraju Dyavanapelly  
+**Live Public Demo (Google Cloud Run, `asia-south1`):** https://kisan-ai-408506248045.asia-south1.run.app  
 **First Real-World Pilot:** Father's tea powder retail & wholesale business in Sircilla, Telangana  
 
 > **Speak. Confirm. Get business done.**  
@@ -15,7 +16,7 @@ Millions of Indian small-business owners, retailers, and wholesalers are fluent 
 
 **Kisan AI** is a **general, owner-configurable, native-language voice business assistant** for shopkeepers across Bharat — starting with Telugu (`te`) as the default language and English (`en`) as an optional toggle. Our first real-world pilot is my father's tea powder retail & wholesale shop in Sircilla, Telangana, configured with his exact six product categories (while allowing any shopkeeper to customize their business profile, products, units, prices, and packing sizes without code changes).
 
-## 2. System Architecture (Provisional — Local SQLite Verified; Cloud Deployment Pending)
+## 2. System Architecture (Live Deployed on Google Cloud Run + Firestore)
 
 ![Kisan AI System Architecture](submission-assets/final-gallery/01-system-architecture.png)
 
@@ -49,10 +50,11 @@ Millions of Indian small-business owners, retailers, and wholesalers are fluent 
 - **Backend Automated Tests (`pytest`):** **52 passed, 0 failed, 0 warnings** (includes 6 independent security QA regression tests & 11 Phase 4E/4G hardening tests).
 - **Frontend Automated Tests (`node --test`):** **13 passed, 0 failed** (behavioral UI & bilingual TTS tests, 100% Telugu/English key parity, PWA manifest & SW security tests).
 - **Frontend Production Build (`tsc -b && vite build`):** **PASS** (`69.10 kB` gzip JS, `4.83 kB` gzip CSS).
-- **Live Gemini Verification (`gemini-3.5-flash-lite` via `client.models.generate_content()`):**
-  - **Live Telugu Text (`POST /api/voice/parse-text`):** **PASS** — `HTTP 200`, `2,258 ms` backend (`1,875 ms` direct SDK), extracted `రమేష్`, `LAMSA_MIX_TEA`, `2.0 kg`, `500 g` → confirmed `ORD-EBDBBFF02A9D` (`4 × 500 g packs`), Packing Board `pending → packing`, stock `20.0 → 18.0 kg`.
-  - **Live English Text (`POST /api/voice/parse-text`):** **PASS** — `HTTP 200`, extracted `Ramesh`, `Lamsa Mix Tea Powder`, `2 kg`, `500 g` → `4 × 500 g packs` with mandatory human confirmation (`04-gemini-order-confirmation-english.png`).
-  - **Live Synthesized Telugu Audio (`POST /api/voice/parse-audio`, 167 KB 16 kHz WAV via macOS `Geeta te_IN`):** **PASS** — `HTTP 200`, `2,979 ms` backend (`3,051 ms` E2E), `confidence: 0.98`. *(Physical human handset microphone recording in a real shop remains `NOT VERIFIED`.)*
+- **Live Production Verification (`https://kisan-ai-408506248045.asia-south1.run.app`, Cloud Run `asia-south1` + Firestore Standard Native + Secret Manager):**
+  - **Live Cloud Run Telugu Extraction (`POST /api/voice/parse-text`):** **PASS** — `HTTP 200`, **`1,808 ms`** backend (`2,156 ms` E2E), extracted `LAMSA_MIX_TEA`, `2.0 kg`, `500 g` → confirmed `4 × 500 g` packs, Packing Board `pending → packing`, stock `20.0 → 18.0 kg`, atomic cancel & restore `18.0 → 20.0 kg`.
+  - **Live Cloud Run English Extraction (`POST /api/voice/parse-text`):** **PASS** — `HTTP 200`, **`1,635 ms`** backend (`2,129 ms` E2E), extracted `LAMSA_MIX_TEA`, `2.0 kg`, `500 g`.
+  - **Production Security & PWA:** HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `/docs` & `/openapi.json` disabled (`404`), `/manifest.webmanifest` & `/sw.js` (`200`), unauthenticated mobile browser test (`0` console errors, `0` failed requests).
+  - **Live Synthesized Telugu Audio (local `/api/voice/parse-audio`, 167 KB 16 kHz WAV via macOS `Geeta te_IN`):** **PASS** — `HTTP 200`, `2,979 ms` backend (`3,051 ms` E2E), `confidence: 0.98`. *(Physical human handset microphone recording in a real shop remains `NOT VERIFIED`.)*
 
 ## 6. Local Setup & Run
 ```bash
@@ -75,22 +77,18 @@ node --test frontend/tests/*.test.mjs
 npm --prefix frontend run build
 ```
 
-## 7. Deployment Options
+## 7. Production Deployment (Google Cloud Run `asia-south1` + Cloud Firestore)
+Kisan AI is **deployed and live** at **https://kisan-ai-408506248045.asia-south1.run.app** (`min-instances=0`, `max-instances=1`, request-based billing, `512Mi`, `1` CPU, Firestore Standard Native `freeTier=true`, Secret Manager, least-privilege `kisan-ai-runner` & `kisan-ai-builder` SAs, `$5` budget alerts at 50%/90%/100%).
 
-### Primary Target: Google Cloud Run (`asia-south1`, `min-instances=0`) + Cloud Firestore
-Once organizer-funded GCP credits are confirmed active through judging:
+Reproducible bootstrap ([infra/setup.sh](infra/setup.sh)):
 ```bash
 chmod +x infra/setup.sh
 PROJECT_ID=gen-lang-client-0978383243 REGION=asia-south1 BILLING_ACCOUNT_ID=<ORGANIZER_BILLING_ACCOUNT_ID> ./infra/setup.sh
 ```
-See [infra/setup.sh](infra/setup.sh) and [Dockerfile](Dockerfile) for least-privilege service accounts (`kisan-ai-runner`, `kisan-ai-builder`), per-secret Secret Manager bindings, Firestore Standard Native, and `$5` budget alerts.
-
-### Zero-Cost Public Demo Fallback: Hugging Face Spaces (Docker SDK)
-If GCP event credits expire before judging, the exact same [Dockerfile](Dockerfile) deploys at `$0` (no credit card required, automatic HTTPS for mobile mic & PWA, `2 vCPU / 16 GB RAM`) on Hugging Face Spaces using the Space front-matter template in [hf-spaces-README.example.md](hf-spaces-README.example.md) (`app_port: 8080`, `STORAGE_BACKEND=sqlite` for Judge Demo Mode; note ephemeral disk on restart).
 
 ## 8. Known Limitations & Honest Disclosure
-- **Cloud Run & Live Firestore:** Ready in code (`Dockerfile`, `infra/setup.sh`, `FirestoreShopRepository`, `FirestoreAuthStateStore`) but deployment is paused due to `$5` event credit expiry uncertainty (`Dec 29, 2026, 03:42 AM IST`). Live/emulator Firestore transactions remain `NOT VERIFIED`.
-- **Full 56-Case Live Eval & Physical Handset Audio:** Single live Telugu text & synthesized `te_IN` WAV audio tests passed (`2.26s` / `2.98s`); the full 56-case live suite, physical Android/iOS microphone testing, and real-shopkeeper pilot validation with my father in Sircilla (`user-validation-plan.md`) remain pending.
+- **Audio & Real-Shopkeeper Pilot:** Live Telugu (`1.81s`) and English (`1.64s`) extraction are verified on Cloud Run, and synthesized `te_IN` WAV audio (`2.98s`) is verified locally; physical Android/iOS handset microphone testing, the full 56-case live suite, and father's real-shopkeeper pilot validation in Sircilla (`user-validation-plan.md`) remain pending.
+- **Firestore Production Scope:** Firestore Standard Native (`asia-south1`) initializes and backs the Owner profile/catalog/auth store in production; Judge Demo Mode intentionally uses bounded per-judge isolated SQLite databases inside the container so judge demos never mutate real owner Firestore records.
 - **Model Note:** `gemini-helium` returned upstream `504 DEADLINE_EXCEEDED` at `20.1s` during preflight; `gemini-3.5-flash-lite` is configured as the fast default while `GEMINI_MODEL` remains configurable.
 
 ## 9. License

@@ -24,7 +24,7 @@
   <!-- Header -->
   <rect width="1440" height="106" fill="#0B2528"/>
   <text x="52" y="50" class="title">Kisan AI — System Architecture (Speak → Understand → Confirm → Act)</text>
-  <text x="52" y="80" class="sub">Telugu-First Voice Business Assistant for Bharat • Pilot: Sircilla Tea Powder Shop • Verified Local MVP vs. Planned Cloud Deployment</text>
+  <text x="52" y="80" class="sub">Telugu-First Voice Business Assistant for Bharat • Pilot: Sircilla Tea Powder Shop • Live Deployed on Google Cloud Run (asia-south1)</text>
 
   <!-- 4-Step Flow Pill Bar -->
   <rect x="52" y="130" width="300" height="42" rx="21" fill="#003930"/>
@@ -89,7 +89,7 @@
   <!-- Arrows 2 -> 3 -->
   <line x1="922" y1="274" x2="984" y2="274" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
   <line x1="922" y1="428" x2="984" y2="428" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="922" y1="582" x2="984" y2="582" stroke="#92400E" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-dashed)"/>
+  <line x1="922" y1="582" x2="984" y2="582" stroke="#0F5146" stroke-width="3" marker-end="url(#arrow)"/>
 
   <!-- Column 3 Box 1: Live Gemini API (VERIFIED) -->
   <rect x="992" y="198" width="396" height="156" rx="16" fill="#FFFFFF" stroke="#003930" stroke-width="2"/>
@@ -112,20 +112,20 @@
   <text x="1014" y="464" class="muted">• Atomic BEGIN IMMEDIATE transactions verified</text>
   <text x="1014" y="484" class="muted">• 64/64 tests PASS locally (₹0 personal spend)</text>
 
-  <!-- Column 3 Box 3: Planned Cloud Run + Firestore (PLANNED / READY) -->
-  <rect x="992" y="512" width="396" height="142" rx="16" fill="#FFFBEB" stroke="#92400E" stroke-width="2" stroke-dasharray="7 5"/>
-  <rect x="992" y="512" width="396" height="44" rx="16" fill="#FEF3C7"/>
-  <text x="1014" y="540" class="sec-plan">Cloud Run + Firestore</text>
-  <rect x="1276" y="521" width="96" height="26" rx="13" fill="#FFFFFF" stroke="#92400E" stroke-width="1"/>
-  <text x="1324" y="538" text-anchor="middle" class="pill-p">PLANNED</text>
-  <text x="1014" y="582" class="txt">• Code &amp; IaC Ready: Dockerfile + infra/setup.sh</text>
-  <text x="1014" y="606" class="muted">• FirestoreShopRepository + FirestoreAuthStateStore</text>
-  <text x="1014" y="628" class="muted">• Deployment paused pending active GCP event credits</text>
-  <text x="1014" y="646" class="muted">  (Live/emulator Firestore transactions: NOT VERIFIED)</text>
+  <!-- Column 3 Box 3: LIVE Cloud Run + Firestore + Secret Manager -->
+  <rect x="992" y="512" width="396" height="142" rx="16" fill="#FFFFFF" stroke="#003930" stroke-width="2"/>
+  <rect x="992" y="512" width="396" height="44" rx="16" fill="#E6F4F0"/>
+  <text x="1014" y="540" class="sec">Cloud Run + Firestore</text>
+  <rect x="1282" y="521" width="90" height="26" rx="13" fill="#DCFCE7"/>
+  <text x="1327" y="538" text-anchor="middle" class="pill-v">DEPLOYED</text>
+  <text x="1014" y="582" class="txt">• Live HTTPS: asia-south1 (min=0, max=1, 512Mi)</text>
+  <text x="1014" y="606" class="muted">• Firestore Standard Native (freeTier=true) + Secrets</text>
+  <text x="1014" y="628" class="muted">• Least-privilege SAs + $5 budget alerts (50/90/100%)</text>
+  <text x="1014" y="646" class="muted">• Live Cloud Run TE (1.81s) &amp; EN (1.64s) E2E PASS</text>
 
   <!-- Footer Evidence Strip -->
   <rect x="52" y="678" width="1336" height="106" rx="16" fill="#FFFFFF" stroke="#BFC9C5" stroke-width="1.5"/>
-  <text x="78" y="712" class="sec">Verified Sprint Engineering Evidence (Honest Status Disclosure)</text>
-  <text x="78" y="742" class="txt">• Verified Locally: 64/64 Automated Tests PASS (52 Backend incl. 6 Independent Security Tests + 12 Frontend/PWA Tests) • Live Telugu Text &amp; WAV Audio Verified</text>
-  <text x="78" y="766" class="muted">• Configurable Shopkeeper Catalog (Sircilla 6-Product Tea Powder Pilot) • Planned Cloud Run (asia-south1) + Firestore + Secret Manager Ready in Repo</text>
+  <text x="78" y="712" class="sec">Verified Sprint Engineering &amp; Cloud Deployment Evidence</text>
+  <text x="78" y="742" class="txt">• 65/65 Automated Tests PASS (52 Backend + 13 Frontend/PWA) • Live Cloud Run HTTPS (asia-south1) + Firestore + Secret Manager Verified</text>
+  <text x="78" y="766" class="muted">• Configurable Shopkeeper Catalog (Sircilla 6-Product Pilot) • Live Telugu (1.81s), English (1.64s) &amp; Synthesized WAV (2.98s) • ₹0 Personal Spend</text>
 </svg>

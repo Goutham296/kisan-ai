@@ -1,14 +1,19 @@
 # Kisan AI — Sprint Progress
 
-**Last Updated:** 2026-12-29 15:15 IST  
+**Last Updated:** 2026-12-29 16:22 IST  
 **Repository:** `/Users/gouthamraj/gemini4-sprint/kisan-ai/`  
 **Public GitHub Repository:** `https://github.com/Goutham296/kisan-ai`  
-**Local Running URL:** `http://127.0.0.1:8080`  
-**Current Phase:** Audit Gaps Closed & Code Frozen (Apache 2.0 LICENSE Added, 65/65 Tests PASS, Committed Locally — Awaiting Push Approval & Phase 5 Deployment)
+**Live Production Cloud Run URL:** `https://kisan-ai-408506248045.asia-south1.run.app` (`asia-south1`, rev `kisan-ai-00001-2kw`)  
+**Current Phase:** Phase 5 Google Cloud Run Deployment COMPLETE & VERIFIED (65/65 Tests PASS, Live Cloud Run TE 1.81s / EN 1.64s E2E PASS; Awaiting Final Push Approval)
 
 ---
 
 ## Completed Tasks
+- [x] **Phase 5 (Google Cloud Run + Firestore Production Deployment):**
+  - Verified active organizer event billing (`GDP Event Credit: gemini sprint hyd`, `billingEnabled: true`, `open: true`, `$5` credits through Dec 31, 2026, `₹0` personal spend).
+  - Enabled required APIs; created least-privilege `kisan-ai-runner` & `kisan-ai-builder` SAs, regional Artifact Registry `kisan-ai` (`asia-south1`), Firestore Standard Native `(default)` (`freeTier=true`), per-secret Secret Manager (`GEMINI_API_KEY`, `OWNER_PIN_HASH`, `SESSION_SIGNING_KEY`), and `$5` budget alerts (50%/90%/100%).
+  - Built image via Cloud Build (`1m 18s`) and deployed `kisan-ai` to Cloud Run (`min-instances=0`, `max-instances=1`, `--cpu-throttling`, `512Mi`, `1` CPU, HTTPS).
+  - Verified live HTTPS URL: `/api/health` (`storage_backend: firestore`, `gemini_configured: true`, `gemini-3.5-flash-lite`), security headers (HSTS, `X-Frame-Options: DENY`, `/docs` `404`), PWA assets (`200`), unauthenticated mobile browser (`0` console errors, `0` failed requests), live Telugu (`1,808 ms`) & English (`1,635 ms`) Gemini extraction, confirmation (`4×500g`), Packing Board, stock deduction, and atomic cancel/restore.
 - [x] **Final Release Audit & Compliance Check (`FINAL-SUBMISSION-AUDIT.md`):**
   - Audited full Git history (`HISTORY_CLEAN_SECRETS`), `compileall`, `pip check`, `npm audit --omit=dev` (`0` prod vulns), 6/6 live HTTP transactional workflows, and 7/7 public gallery images (`HTTP 200`).
   - Fixed `AUD-01` bilingual browser TTS (`te-IN` in Telugu mode, `en-IN` in English mode) in `ConfirmationCard.tsx` & `StockEnquiryCard.tsx` with regression test (`13/13` frontend PASS, `52/52` backend PASS, build PASS).

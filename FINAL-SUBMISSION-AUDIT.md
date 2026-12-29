@@ -13,8 +13,8 @@
 
 | Gate | Decision | Rationale |
 |---|---|---|
-| **Application Code, Security & Local MVP** | **GO** | **0** P0/P1 code or security defects; **65/65** automated tests PASS (52 backend + 13 frontend), `0` npm prod vulnerabilities, `0` secrets in Git history, live Telugu & English Gemini extraction verified. |
-| **Final Kaggle Hackathon Submission** | **NO-GO (3 External Blockers Remaining)** | Cannot submit as fully compliant until: (1) **Public deployed URL** is live on organizer-approved hosting, (2) **Public demo video** is recorded & linked, (3) **Kaggle writeup (≤ 1,500 words)** is finalized and **`LICENSE`** (Apache 2.0 recommended) is added with owner approval. |
+| **Application Code, Security & Cloud Run Deployment** | **GO** | **Live on Google Cloud Run (`https://kisan-ai-408506248045.asia-south1.run.app`, `asia-south1`)** with Firestore Standard Native (`freeTier=true`), Secret Manager, least-privilege SAs, `$5` budget alerts, **65/65** automated tests PASS, `0` prod npm vulnerabilities, live Cloud Run Telugu (`1,808 ms`) & English (`1,635 ms`) E2E PASS. |
+| **Final Kaggle Hackathon Submission** | **NO-GO (2 External Deliverables Remaining)** | Deployment blocker is **RESOLVED**. Only **public demo video** and **Kaggle writeup (≤ 1,500 words)** remain before Dec 29, 2026, 11:59 PM IST. |
 
 ---
 
@@ -30,8 +30,8 @@
 | 6 | README & reproducible local setup | **PASS** | `README.md` updated with exact SDK method (`client.models.generate_content()`), model (`gemini-3.5-flash-lite`), `65/65` test commands, bilingual gallery links, judge demo steps, and honest limitations. |
 | 7 | Architecture & bilingual screenshots (`submission-assets/final-gallery/`) | **PASS** | All 7 PNGs visually verified and publicly accessible (`HTTP 200`). Architecture diagram kept **provisional** (clearly separating Verified Local SQLite vs. Planned Cloud Run/Firestore) until Phase 5/6. |
 | 8 | Public demo video | **FAIL (P0 Blocker)** | Not yet recorded or published. |
-| 9 | Public deployed project URL | **FAIL (P0 Blocker)** | Not yet deployed publicly; paused due to `$5` event credit expiry uncertainty (`03:42 AM IST`). |
-| 10 | Sprint-credit hosting requirement | **NOT VERIFIED** | Cloud Run `infra/setup.sh` + `Dockerfile` ready for `gen-lang-client-0978383243` (`asia-south1`, `min-instances=0`), but organizer credit extension/status and whether Hugging Face Spaces fallback is officially permitted remain unconfirmed. |
+| 9 | Public deployed project URL | **PASS** | Live HTTPS on Google Cloud Run (`asia-south1`): `https://kisan-ai-408506248045.asia-south1.run.app` (revision `kisan-ai-00001-2kw`, `min-instances=0`, `max-instances=1`, request-based billing, `512Mi`, unauthenticated browser verified `0` errors). |
+| 10 | Sprint-credit hosting requirement | **PASS** | Deployed on `gen-lang-client-0978383243` linked to active organizer billing account (`GDP Event Credit: gemini sprint hyd`, `$5` credits, expiry Dec 31, 2026; `$5` budget alert at 50%/90%/100%; `₹0` personal spend). |
 | 11 | Kaggle writeup (≤ 1,500 words) | **NOT VERIFIED (P0 Blocker)** | Not yet drafted/submitted on Kaggle. |
 | 12 | Honest disclosure of limitations | **PASS** | `README.md`, `test-results.md`, and this audit explicitly separate text vs. synthesized WAV vs. unverified physical handset audio, and Local SQLite vs. unverified live Firestore. |
 
