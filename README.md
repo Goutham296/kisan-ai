@@ -92,3 +92,6 @@ If GCP event credits expire before judging, the exact same [Dockerfile](Dockerfi
 - **Cloud Run & Live Firestore:** Ready in code (`Dockerfile`, `infra/setup.sh`, `FirestoreShopRepository`, `FirestoreAuthStateStore`) but deployment is paused due to `$5` event credit expiry uncertainty (`Dec 29, 2026, 03:42 AM IST`). Live/emulator Firestore transactions remain `NOT VERIFIED`.
 - **Full 56-Case Live Eval & Physical Handset Audio:** Single live Telugu text & synthesized `te_IN` WAV audio tests passed (`2.26s` / `2.98s`); the full 56-case live suite, physical Android/iOS microphone testing, and real-shopkeeper pilot validation with my father in Sircilla (`user-validation-plan.md`) remain pending.
 - **Model Note:** `gemini-helium` returned upstream `504 DEADLINE_EXCEEDED` at `20.1s` during preflight; `gemini-3.5-flash-lite` is configured as the fast default while `GEMINI_MODEL` remains configurable.
+
+## 9. License
+Licensed under the [Apache License, Version 2.0](LICENSE) — Copyright 2026 Gouthamraju Dyavanapelly. Third-party dependencies retain their respective MIT, BSD-3-Clause, ISC, and Apache-2.0 licenses.

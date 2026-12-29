@@ -26,7 +26,7 @@
 | 2 | Meaningful live Gemini API integration | **PASS** | `google-genai==3.12.0` (`client.models.generate_content()`, `gemini-3.5-flash-lite`, configurable `GEMINI_MODEL`). Live Telugu text (`2,258 ms`), live English text (`HTTP 200`), and live synthesized `te_IN` WAV audio (`2,979 ms`) verified. |
 | 3 | Solo participation & one submission | **PASS** | Single developer (`Gouthamraju Dyavanapelly`), single repo (`Goutham296/kisan-ai`). |
 | 4 | Public GitHub repository | **PASS** | `https://github.com/Goutham296/kisan-ai` publicly accessible (`HTTP 200`), `.env` returns `HTTP 404`. |
-| 5 | Appropriate open-source `LICENSE` file | **FAIL (P2)** | **No `LICENSE` file exists in repository.** Recommended: **Apache 2.0** (compatible with hackathon rules & all dependencies). Awaiting explicit user approval before committing `LICENSE`. |
+| 5 | Appropriate open-source `LICENSE` file | **PASS** | Added official Apache License 2.0 (`LICENSE`, Copyright 2026 Gouthamraju Dyavanapelly) after verifying solo ownership and 100% compatibility with all backend/frontend dependencies (MIT, BSD-3-Clause, ISC, Apache-2.0). |
 | 6 | README & reproducible local setup | **PASS** | `README.md` updated with exact SDK method (`client.models.generate_content()`), model (`gemini-3.5-flash-lite`), `65/65` test commands, bilingual gallery links, judge demo steps, and honest limitations. |
 | 7 | Architecture & bilingual screenshots (`submission-assets/final-gallery/`) | **PASS** | All 7 PNGs visually verified and publicly accessible (`HTTP 200`). Architecture diagram kept **provisional** (clearly separating Verified Local SQLite vs. Planned Cloud Run/Firestore) until Phase 5/6. |
 | 8 | Public demo video | **FAIL (P0 Blocker)** | Not yet recorded or published. |
@@ -63,13 +63,23 @@
 | **P1** | — | None in application source code. | **PASS** |
 | **P2** | **AUD-01** | **Bilingual browser TTS mismatch:** `ConfirmationCard.tsx` and `StockEnquiryCard.tsx` hardcoded `te-IN` and Telugu text even when English mode was active. | **FIXED & VERIFIED** — Updated both components to use `te-IN` in Telugu mode and `en-IN` + English text in English mode; added regression test in `frontend/tests/behavior.test.mjs` (`13/13 PASS`). |
 | **P2** | **AUD-02** | **Unnecessary billing account ID in public docs:** Organizer billing account ID appeared in `README.md` (1 line) and `gemini-preflight-report.md` (3 lines). | **FIXED** — Replaced with `<ORGANIZER_BILLING_ACCOUNT_ID>` in working tree (Git history not rewritten, per instructions). |
-| **P2** | **AUD-03** | **Missing `LICENSE` file** in public GitHub repository. | **OPEN (Awaiting Owner Approval)** — Recommend **Apache 2.0**. |
+| **P2** | **AUD-03** | **Missing `LICENSE` file** in public GitHub repository. | **FIXED** — Added official Apache License 2.0 (`LICENSE`) and linked it in `README.md`. |
 | **P3** | **AUD-04** | Personal/sprint email addresses (`gouthamraj044@gmail.com`, `devstar1260@gcplab.me`) appear in `gemini-preflight-report.md` and `progress.md` (not secrets, low privacy risk). | **NOTED** — Can redact on request without rewriting history. |
 | **P3** | **AUD-05** | `FirestoreShopRepository` & `FirestoreAuthStateStore` have unit tests only (`NOT VERIFIED` against live Firestore or local emulator). | **DISCLOSED** — Marked provisional/planned in `README.md` and `01-system-architecture.png`. |
 
 ---
 
-## 5. Remaining Limitations & Blockers
-1. **Deployment Blocker (P0):** Confirm with organizers whether GCP event credits cover through Dec 29, 11:59 PM IST + judging (for Cloud Run `asia-south1`) OR whether Hugging Face Spaces Docker fallback (`hf-spaces-README.example.md`) is officially permitted.
-2. **Submission Blockers (P0):** Record & publish **public demo video**; write & submit **Kaggle writeup (≤ 1,500 words)**; approve adding **`LICENSE` (Apache 2.0)**.
-3. **Testing Disclosures (Honest):** Audio test used synthesized `te_IN` WAV (`Geeta`, `2,979 ms`); physical handset mic, full 56-case live Gemini eval, and father's real-shopkeeper pilot (`user-validation-plan.md`) remain `NOT VERIFIED`.
+## 5. Repository Hygiene, Professional Quality & Visual Inspection Resolution (Gap Closure)
+- **Exact Duplicate Files (`PASS`):** Only 3 benign groups across all tracked files: empty Python `__init__.py` package markers and the 2 intentionally preserved gallery PNGs (`01-home-mobile-telugu.png`, `06-architecture-diagram.png`) shared between `submission-assets/` and `submission-assets/final-gallery/`. Zero duplicate source code.
+- **Links, Placeholders & Branding (`PASS`):** `12/12` relative links in `README.md` resolve cleanly (`0` broken links). Zero `TODO`/`FIXME`/`Lorem ipsum`/`Vite + React`/`Gemini Key Needed` strings in `frontend/`, `backend/`, or `README.md`. PWA manifest, favicon, `apple-touch-icon`, `Noto Sans Telugu`, and Stitch emerald/ivory tokens verified.
+- **Machine-Specific Paths (`P3 — Preserved in Historical Reports`):** `/Users/gouthamraj/gemini4-sprint/kisan-ai/` appears in 8 lines of historical sprint report headers (`progress.md`, `phase4e/4f` reports, `independent-regression-verification.md`), and **zero** times in `README.md`, `backend/`, `frontend/`, or `infra/`. Preserved to avoid altering historical evidence.
+- **Resolution of 3 Earlier Visual Inspection Findings (`PASS`):**
+  1. *Outdated `gemini-helium` model:* Verified live `/api/health` now returns `"gemini_model": "gemini-3.5-flash-lite"` (earlier screenshot predated Phase 4G fallback).
+  2. *`Gemini Key Needed` warning:* Confirmed absent from codebase; live `/api/health` returns `"gemini_configured": true`. When unconfigured, shopkeeper UI displays friendly localized `voiceUnavailableNotice` while technical details remain inside the collapsed Diagnostics drawer in `My Shop`.
+  3. *Misleading `100%` extraction accuracy at 0 AI orders:* Verified in `MetricsBar.tsx` — displays `"—"` when `voice_orders === 0`, uses accurate label `"Confirmed Without Edits"`, and shows sample size `(n=...)` when `voice_orders > 0`.
+- **Python Dependency CVE Scan (`NOT VERIFIED`):** Neither `pip-audit`, `safety`, nor `osv-scanner` is installed locally; `pip check` passed (`No broken requirements found`) and all 54 Python packages are pinned in `backend/requirements.lock`.
+
+## 6. Remaining Limitations & Blockers (Code Frozen — Proceed to Phase 5 & Submission)
+1. **Deployment Blocker (P0):** Confirm organizer credit status for **Cloud Run (`asia-south1`)** OR organizer approval for **Hugging Face Spaces Docker fallback** (`hf-spaces-README.example.md`).
+2. **Submission Blockers (P0):** Record & publish **public demo video** and submit **Kaggle writeup (≤ 1,500 words)**.
+3. **Testing Disclosures (Honest):** Audio test used synthesized `te_IN` WAV (`Geeta`, `2,979 ms`); physical handset mic, full 56-case live Gemini eval, live/emulator Firestore, Python CVE scan (`pip-audit`), and father's real-shopkeeper pilot (`user-validation-plan.md`) remain `NOT VERIFIED`.
