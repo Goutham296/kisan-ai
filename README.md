@@ -31,7 +31,8 @@ Millions of Indian small-business owners, retailers, and wholesalers are fluent 
 
 | Screen | Screenshot |
 |---|---|
-| **Home & Telugu Voice Assistant** | ![Home Telugu Voice](submission-assets/01-home-desktop-telugu.png) |
+| **Mobile Home & Telugu Voice (390×844)** | ![Mobile Home Telugu Voice](submission-assets/01-home-mobile-telugu.png) |
+| **Live Gemini Telugu Order Confirmation** | ![Gemini Telugu Confirmation](submission-assets/07-gemini-telugu-confirmation.png) |
 | **Multi-Product Orders Queue** | ![Orders Queue](submission-assets/02-orders-multi-product.png) |
 | **Live 4-Column Packing Board** | ![Packing Board](submission-assets/03-packing-board.png) |
 | **6-Product Sircilla Tea Powder Stock** | ![Inventory 6 Products](submission-assets/04-inventory-6-products.png) |

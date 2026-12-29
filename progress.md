@@ -1,13 +1,18 @@
 # Kisan AI — Sprint Progress
 
-**Last Updated:** 2026-12-29 03:14 IST  
+**Last Updated:** 2026-12-29 03:17 IST  
 **Repository:** `/Users/gouthamraj/gemini4-sprint/kisan-ai/`  
+**Public GitHub Repository:** `https://github.com/Goutham296/kisan-ai` (Commit: `fc168d820049deae8083b600bc890e5baaebd138`)  
 **Local Running URL:** `http://127.0.0.1:8080`  
-**Current Phase:** Submission Preparation Complete (64/64 Tests PASS, Live Telugu Text + Audio Verified, 6 Assets Ready, Secret Scan Clean, HF Spaces Fallback Ready)
+**Current Phase:** Public GitHub Publication Complete (64/64 Tests PASS, Secret Audit Clean, Public Repo Verified)
 
 ---
 
 ## Completed Tasks
+- [x] **Final GitHub Publication (`https://github.com/Goutham296/kisan-ai`):**
+  - Tightened `.gitignore` (`.env`, `.env.*` except `.env.example`, `*.db*`, `*.zip`, `*.log`, `.venv/`, `node_modules/`, `frontend/dist/`).
+  - Ran deep staged-file & diff secret/path audit across all 132 staged files (`CLEAN_PATHS`, `CLEAN_SECRETS`).
+  - Committed and pushed `main` (`fc168d820049deae8083b600bc890e5baaebd138`) and verified public HTTP `200` access + `.env` `404`.
 - [x] **Submission Preparation (Parallel Tasks):**
   - Completed full secret & private-data scan (`0` secret patterns found; `.env` `600` & `backend/data/*.db` ignored by `.gitignore`/`.dockerignore`).
   - Verified live Telugu WAV audio extraction (`POST /api/voice/parse-audio` with macOS `Geeta te_IN` WAV clip): **`HTTP 200` in `2,979 ms`** on `gemini-3.5-flash-lite` (`రమేష్`, `LAMSA_MIX_TEA`, `2.0 kg`, `500 g`, `confidence: 0.98`).
