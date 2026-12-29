@@ -39,7 +39,7 @@ Verified directly against official Google AI Studio documentation (`https://aist
 - **Official Pricing (`gemini-helium`):**
   - **Free Tier:** Input **Free of charge**, Output (including thinking tokens) **Free of charge**, Implicit Context Caching **Free of charge**.
   - **Paid Tier (per 1M tokens USD):** Input `$1.50`, Output `$7.50`, Implicit Context Caching `$0.075`.
-- **Important Billing / Tier Caveat:** Because project `gen-lang-client-0978383243` is now linked to billing account `010A0C-F2182C-568831` (`GDP Event Credit: Gemini Sprint Hyderabad`, `$5` credits), Google AI Studio may bill API keys created under a billing-linked project at **Paid Tier** rates against the `$5` event credit rather than Free Tier. Verify the key's active tier in AI Studio before running the full 56-case suite.
+- **Important Billing / Tier Caveat:** Because project `gen-lang-client-0978383243` is now linked to billing account `<ORGANIZER_BILLING_ACCOUNT_ID>` (`GDP Event Credit: Gemini Sprint Hyderabad`, `$5` credits), Google AI Studio may bill API keys created under a billing-linked project at **Paid Tier** rates against the `$5` event credit rather than Free Tier. Verify the key's active tier in AI Studio before running the full 56-case suite.
 - **Credit Expiry Risk:** Google Builders Hub displays credit expiry at **December 29, 2026, 3:42 AM IST** (earlier than the 48-hour email estimate). Do **not** assume 48-hour validity; complete any credit-backed Cloud Run / Gemini steps well before **3:42 AM IST** or confirm an unbilled Free Tier key.
 
 ## 5. Phase 4G Targeted Fix & Controlled Live Telugu Test Result
@@ -71,13 +71,13 @@ Verified directly against official Google AI Studio documentation (`https://aist
 - **GCP CLI Account & Project Switch Verified (2026-12-29 02:55 IST):**
   - `gcloud config set account gouthamraj044@gmail.com` and `gcloud config set project gen-lang-client-0978383243` completed (Antigravity remains signed into `devstar1260@gcplab.me`).
   - Confirmed `user:gouthamraj044@gmail.com` has `roles/owner` on `gen-lang-client-0978383243`.
-  - `gcloud billing projects describe gen-lang-client-0978383243` still returned `SERVICE_DISABLED` (`cloudbilling.googleapis.com` disabled on consumer project `681255809395`). Left disabled per instructions — billing linkage (`010A0C-F2182C-568831`) and active `$5` credit balance/expiry (`03:42 AM IST`) require Cloud Console confirmation or enabling `cloudbilling.googleapis.com` upon Phase 5 approval.
+  - `gcloud billing projects describe gen-lang-client-0978383243` still returned `SERVICE_DISABLED` (`cloudbilling.googleapis.com` disabled on consumer project `681255809395`). Left disabled per instructions — billing linkage (`<ORGANIZER_BILLING_ACCOUNT_ID>`) and active `$5` credit balance/expiry (`03:42 AM IST`) require Cloud Console confirmation or enabling `cloudbilling.googleapis.com` upon Phase 5 approval.
 
 ## 6. Read-Only Phase 5 Deployment Readiness Checks (2026-12-29 02:47 IST)
 - **Active `gcloud` Account:** `devstar1260@gcplab.me` (`*` active).
 - **Default CLI Project Warning:** `gcloud config get-value project` is still `static-lens-301711` (`infra/setup.sh` explicitly rejects it and requires `PROJECT_ID=gen-lang-client-0978383243`).
 - **Target Project (`gen-lang-client-0978383243`):** `ACTIVE` (`Kisan AI Hackathon`, project number `408506248045`).
-- **Event Billing Account (`010A0C-F2182C-568831`, `$5` credits, portal expiry `2026-12-29 03:42 AM IST`):** CLI verification blocked by `SERVICE_DISABLED` (`cloudbilling.googleapis.com` not enabled; user manually verified linkage in Console).
+- **Event Billing Account (`<ORGANIZER_BILLING_ACCOUNT_ID>`, `$5` credits, portal expiry `2026-12-29 03:42 AM IST`):** CLI verification blocked by `SERVICE_DISABLED` (`cloudbilling.googleapis.com` not enabled; user manually verified linkage in Console).
 - **Enabled APIs on `gen-lang-client-0978383243`:** Only `generativelanguage.googleapis.com`. Required for Phase 5 (not yet enabled): `run.googleapis.com`, `firestore.googleapis.com`, `secretmanager.googleapis.com`, `artifactregistry.googleapis.com`, `cloudbuild.googleapis.com`, `billingbudgets.googleapis.com`.
 - **Deployment Artifacts Present:** `Dockerfile` (present, non-root `appuser`, `requirements.lock`), `backend/requirements.lock` (present, 54 locked packages), `infra/setup.sh` (present, fail-closed `PROJECT_ID` + billing guards). `cloudbuild.yaml` and `infra/teardown.sh` are Phase 6 (not yet created).
 - **Firestore / Cloud Run / Secret Manager:** Not yet provisioned (awaiting explicit Phase 5 approval).

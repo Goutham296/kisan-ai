@@ -26,12 +26,11 @@ export function buildVerifiedStockSummary(items: InventoryItem[], lang: Lang): s
 
 export function StockEnquiryCard({ lang, t, response, onClose }: StockEnquiryCardProps) {
   const verifiedSummary = buildVerifiedStockSummary(response.stock_enquiry_items, lang);
-  const verifiedTeluguSpeech = buildVerifiedStockSummary(response.stock_enquiry_items, "te");
 
   const speakSummary = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    const utterance = new SpeechSynthesisUtterance(verifiedTeluguSpeech);
-    utterance.lang = "te-IN";
+    const utterance = new SpeechSynthesisUtterance(verifiedSummary);
+    utterance.lang = lang === "te" ? "te-IN" : "en-IN";
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
   };

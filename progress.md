@@ -1,14 +1,18 @@
 # Kisan AI — Sprint Progress
 
-**Last Updated:** 2026-12-29 03:17 IST  
+**Last Updated:** 2026-12-29 15:15 IST  
 **Repository:** `/Users/gouthamraj/gemini4-sprint/kisan-ai/`  
-**Public GitHub Repository:** `https://github.com/Goutham296/kisan-ai` (Commit: `fc168d820049deae8083b600bc890e5baaebd138`)  
+**Public GitHub Repository:** `https://github.com/Goutham296/kisan-ai`  
 **Local Running URL:** `http://127.0.0.1:8080`  
-**Current Phase:** Public GitHub Publication Complete (64/64 Tests PASS, Secret Audit Clean, Public Repo Verified)
+**Current Phase:** Final Release Audit Complete (Code/Security: GO, 65/65 Tests PASS; Final Kaggle Submission: NO-GO pending Public URL, Demo Video, Writeup & LICENSE)
 
 ---
 
 ## Completed Tasks
+- [x] **Final Release Audit & Compliance Check (`FINAL-SUBMISSION-AUDIT.md`):**
+  - Audited full Git history (`HISTORY_CLEAN_SECRETS`), `compileall`, `pip check`, `npm audit --omit=dev` (`0` prod vulns), 6/6 live HTTP transactional workflows, and 7/7 public gallery images (`HTTP 200`).
+  - Fixed `AUD-01` bilingual browser TTS (`te-IN` in Telugu mode, `en-IN` in English mode) in `ConfirmationCard.tsx` & `StockEnquiryCard.tsx` with regression test (`13/13` frontend PASS, `52/52` backend PASS, build PASS).
+  - Scrubbed billing account ID from `README.md` & `gemini-preflight-report.md` (`AUD-02`); flagged missing `LICENSE` (Apache 2.0 recommended, awaiting approval).
 - [x] **Final GitHub Publication (`https://github.com/Goutham296/kisan-ai`):**
   - Tightened `.gitignore` (`.env`, `.env.*` except `.env.example`, `*.db*`, `*.zip`, `*.log`, `.venv/`, `node_modules/`, `frontend/dist/`).
   - Ran deep staged-file & diff secret/path audit across all 132 staged files (`CLEAN_PATHS`, `CLEAN_SECRETS`).

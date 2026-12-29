@@ -156,7 +156,7 @@ export const translations = {
     confirmBtn: "Confirm Order",
     cancelBtn: "Cancel",
     clarificationLabel: "Clarification needed",
-    readAloud: "Read aloud in Telugu",
+    readAloud: "Read aloud in English",
     // Stock Enquiry
     stockEnquiryTitle: "Current Stock Enquiry",
     closeBtn: "Close",

@@ -38,3 +38,12 @@ test("N3 & N6: VoiceRecorder stops microphone tracks on unmount and blocks rapid
   assert.ok(code.includes("startingMicRef"), "Must guard against concurrent mic permission taps");
   assert.ok(code.includes("streamRef.current.getTracks().forEach"), "Must stop active tracks on unmount");
 });
+
+test("Bilingual TTS: ConfirmationCard & StockEnquiryCard use te-IN in Telugu mode and en-IN in English mode", () => {
+  const conf = fs.readFileSync(path.join(srcDir, "components/ConfirmationCard.tsx"), "utf8");
+  const stock = fs.readFileSync(path.join(srcDir, "components/StockEnquiryCard.tsx"), "utf8");
+  assert.ok(conf.includes('utterance.lang = lang === "te" ? "te-IN" : "en-IN"'));
+  assert.ok(conf.includes("parsed.confirmation_en"));
+  assert.ok(stock.includes('utterance.lang = lang === "te" ? "te-IN" : "en-IN"'));
+  assert.ok(stock.includes("new SpeechSynthesisUtterance(verifiedSummary)"));
+});

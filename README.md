@@ -15,9 +15,9 @@ Millions of Indian small-business owners, retailers, and wholesalers are fluent 
 
 **Kisan AI** is a **general, owner-configurable, native-language voice business assistant** for shopkeepers across Bharat — starting with Telugu (`te`) as the default language and English (`en`) as an optional toggle. Our first real-world pilot is my father's tea powder retail & wholesale shop in Sircilla, Telangana, configured with his exact six product categories (while allowing any shopkeeper to customize their business profile, products, units, prices, and packing sizes without code changes).
 
-## 2. System Architecture
+## 2. System Architecture (Provisional — Local SQLite Verified; Cloud Deployment Pending)
 
-![Kisan AI System Architecture](submission-assets/06-architecture-diagram.png)
+![Kisan AI System Architecture](submission-assets/final-gallery/01-system-architecture.png)
 
 - **Frontend (Installable PWA):** React 18 + TypeScript + Vite + locally built Tailwind CSS (Stitch emerald `#003930` / forest-slate `#0B2528` & warm ivory `#F8FAF7` design system, `Noto Sans Telugu` typography, 5-section mobile bottom nav & desktop top nav, `MediaRecorder` audio capture, text & manual order fallback, safe app-shell-only Service Worker that never caches `/api/*`).
 - **Backend API:** Python 3.11 + FastAPI (`backend/app/`) serving `/api/*` and the compiled `frontend/dist/` SPA from a single container.
@@ -27,15 +27,17 @@ Millions of Indian small-business owners, retailers, and wholesalers are fluent 
   - Local / Judge Demo: SQLite (`WAL`, `BEGIN IMMEDIATE`) with bounded LRU per-judge isolated demo databases.
   - Production: Cloud Firestore Standard Native (`asia-south1`) with durable `FirestoreAuthStateStore`.
 
-## 3. Verified Application Screenshots (Synthetic Judge Demo Data)
+## 3. Verified Bilingual Application Gallery (`submission-assets/final-gallery/`, Synthetic Judge Demo Data)
 
 | Screen | Screenshot |
 |---|---|
-| **Mobile Home & Telugu Voice (390×844)** | ![Mobile Home Telugu Voice](submission-assets/01-home-mobile-telugu.png) |
-| **Live Gemini Telugu Order Confirmation** | ![Gemini Telugu Confirmation](submission-assets/07-gemini-telugu-confirmation.png) |
-| **Multi-Product Orders Queue** | ![Orders Queue](submission-assets/02-orders-multi-product.png) |
-| **Live 4-Column Packing Board** | ![Packing Board](submission-assets/03-packing-board.png) |
-| **6-Product Sircilla Tea Powder Stock** | ![Inventory 6 Products](submission-assets/04-inventory-6-products.png) |
+| **Mobile Home — Telugu Default (390×844)** | ![Mobile Home Telugu](submission-assets/final-gallery/02-mobile-home-telugu.png) |
+| **Mobile Home — English Toggle (390×844)** | ![Mobile Home English](submission-assets/final-gallery/03-mobile-home-english.png) |
+| **Live Gemini Order Confirmation (English)** | ![Gemini Confirmation English](submission-assets/final-gallery/04-gemini-order-confirmation-english.png) |
+| **Live Gemini Order Confirmation (Telugu)** | ![Gemini Confirmation Telugu](submission-assets/07-gemini-telugu-confirmation.png) |
+| **Multi-Product Orders Queue (English)** | ![Orders Queue English](submission-assets/final-gallery/05-multi-product-orders-english.png) |
+| **Smart 4-Column Packing Board (English)** | ![Packing Board English](submission-assets/final-gallery/06-smart-packing-board-english.png) |
+| **6-Product Inventory Management (English)** | ![Inventory Management English](submission-assets/final-gallery/07-inventory-management-english.png) |
 
 ## 4. Verified Features & Security Controls
 - **6-Digit Owner PIN + Isolated Judge Demo Mode:** PBKDF2-HMAC-SHA256 PIN hashing, HTTP-only signed session cookies, double-submit CSRF protection, spoof-resistant global + per-IP brute-force lockout, persistent logout token revocation, and per-judge isolated demo SQLite databases (bounded LRU + TTL).
@@ -45,11 +47,12 @@ Millions of Indian small-business owners, retailers, and wholesalers are fluent 
 
 ## 5. Automated Test & Live Gemini Evidence
 - **Backend Automated Tests (`pytest`):** **52 passed, 0 failed, 0 warnings** (includes 6 independent security QA regression tests & 11 Phase 4E/4G hardening tests).
-- **Frontend Automated Tests (`node --test`):** **12 passed, 0 failed** (behavioral UI tests, 100% Telugu/English key parity, PWA manifest & SW security tests).
+- **Frontend Automated Tests (`node --test`):** **13 passed, 0 failed** (behavioral UI & bilingual TTS tests, 100% Telugu/English key parity, PWA manifest & SW security tests).
 - **Frontend Production Build (`tsc -b && vite build`):** **PASS** (`69.10 kB` gzip JS, `4.83 kB` gzip CSS).
 - **Live Gemini Verification (`gemini-3.5-flash-lite` via `client.models.generate_content()`):**
   - **Live Telugu Text (`POST /api/voice/parse-text`):** **PASS** — `HTTP 200`, `2,258 ms` backend (`1,875 ms` direct SDK), extracted `రమేష్`, `LAMSA_MIX_TEA`, `2.0 kg`, `500 g` → confirmed `ORD-EBDBBFF02A9D` (`4 × 500 g packs`), Packing Board `pending → packing`, stock `20.0 → 18.0 kg`.
-  - **Live Telugu Audio (`POST /api/voice/parse-audio`, 167 KB 16 kHz WAV synthesized via macOS `Geeta te_IN`):** **PASS** — `HTTP 200`, `2,979 ms` backend (`3,051 ms` E2E), accurately transcribed Telugu speech and extracted `LAMSA_MIX_TEA`, `2.0 kg`, `500 g`, `confidence: 0.98`.
+  - **Live English Text (`POST /api/voice/parse-text`):** **PASS** — `HTTP 200`, extracted `Ramesh`, `Lamsa Mix Tea Powder`, `2 kg`, `500 g` → `4 × 500 g packs` with mandatory human confirmation (`04-gemini-order-confirmation-english.png`).
+  - **Live Synthesized Telugu Audio (`POST /api/voice/parse-audio`, 167 KB 16 kHz WAV via macOS `Geeta te_IN`):** **PASS** — `HTTP 200`, `2,979 ms` backend (`3,051 ms` E2E), `confidence: 0.98`. *(Physical human handset microphone recording in a real shop remains `NOT VERIFIED`.)*
 
 ## 6. Local Setup & Run
 ```bash
@@ -78,7 +81,7 @@ npm --prefix frontend run build
 Once organizer-funded GCP credits are confirmed active through judging:
 ```bash
 chmod +x infra/setup.sh
-PROJECT_ID=gen-lang-client-0978383243 REGION=asia-south1 BILLING_ACCOUNT_ID=010A0C-F2182C-568831 ./infra/setup.sh
+PROJECT_ID=gen-lang-client-0978383243 REGION=asia-south1 BILLING_ACCOUNT_ID=<ORGANIZER_BILLING_ACCOUNT_ID> ./infra/setup.sh
 ```
 See [infra/setup.sh](infra/setup.sh) and [Dockerfile](Dockerfile) for least-privilege service accounts (`kisan-ai-runner`, `kisan-ai-builder`), per-secret Secret Manager bindings, Firestore Standard Native, and `$5` budget alerts.
 

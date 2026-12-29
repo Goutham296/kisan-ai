@@ -224,12 +224,14 @@ export function ConfirmationCard({
     ]);
   };
 
-  const speakTelugu = () => {
+  const speakSummary = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    const utterance = new SpeechSynthesisUtterance(
-      parsed.clarification_question_te || parsed.confirmation_te
-    );
-    utterance.lang = "te-IN";
+    const textToSpeak =
+      lang === "te"
+        ? parsed.clarification_question_te || parsed.confirmation_te
+        : parsed.confirmation_en;
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    utterance.lang = lang === "te" ? "te-IN" : "en-IN";
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
   };
@@ -336,7 +338,7 @@ export function ConfirmationCard({
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={speakTelugu}
+            onClick={speakSummary}
             aria-label={t.readAloud}
             className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-kisan-secondary-container bg-kisan-primary-tint text-kisan-primary hover:bg-kisan-secondary-container"
           >
